@@ -13,6 +13,7 @@ jobs:
 
       - name: Giai nen tep zip
         run: |
+          shopt -s nullglob
           for f in *.zip; do
             unzip -o "$f"
           done
@@ -22,6 +23,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+
+      - name: Cai dat Android SDK 35
+        uses: android-actions/setup-android@v3
+
+      - name: Chap nhan giay phep va tai SDK 35
+        run: |
+          yes | sdkmanager --licenses || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Cai dat Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
